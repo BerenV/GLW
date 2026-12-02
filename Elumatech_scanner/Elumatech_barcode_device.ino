@@ -12,7 +12,8 @@ Updated 4 May 2026
 #define STOP_Y 28500
 
 #define DOOR_OFFSET -493
-#define SHORTCUT_OFFSET 176
+#define SHORTCUT_OFFSET 176.6
+#define SAW_MINIMUM 375
 
 // example message: A3210.9X6Z
 // 3210.9mm and case 6
@@ -168,7 +169,7 @@ void moveSaw(float leng, int angCase) {
       dontpressstart = 0;
       break;
   }
-  if (leng > 400) {  // only move if it's a valid length
+  if (leng > SAW_MINIMUM) {  // only move if it's a valid length
     pressStop();
     delay(1500);
     Keyboard.print(leng);
